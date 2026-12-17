@@ -59,13 +59,6 @@ Al cargar el modelo directamente desde el registro (`models:/workspace.default.m
 | **Falsos Positivos (FP)** | `172` |
 | **Falsos Negativos (FN)** | `147` |
 
-    SELECT 
-        COUNT(*) AS total_clientes,
-        SUM(CASE WHEN prediccion_churn = real_churn THEN 1 ELSE 0 END) AS aciertos,
-        SUM(CASE WHEN prediccion_churn = 1 AND real_churn = 0 THEN 1 ELSE 0 END) AS falsos_positivos,
-        SUM(CASE WHEN prediccion_churn = 0 AND real_churn = 1 THEN 1 ELSE 0 END) AS falsos_negativos,
-        ROUND(SUM(CASE WHEN prediccion_churn = real_churn THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS accuracy_pct
-    FROM gold_predicciones_churn;
 
 > **Criterio de negocio:** El modelo se evaluó con un umbral estándar de `0.50`. Si el costo de perder un cliente supera al costo de una campaña de retención (ej. correo o cupón), se recomienda reducir el umbral de probabilidad (ej. `0.35`) para minimizar los **Falsos Negativos** sin afectar el `ROC-AUC`.
 
