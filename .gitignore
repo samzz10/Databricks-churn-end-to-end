@@ -1,0 +1,12 @@
+# Entornos virtuales y caché de Python
+.venv/
+__pycache__/
+*.pyc
+
+# Datos crudos pesados
+*.csv
+*.parquet
+
+# Configuración local del editor y sistema
+.vscode/
+.DS_Store
