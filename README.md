@@ -2,7 +2,6 @@
 
 Proyecto **End-to-End** de **Data Engineering + Machine Learning (MLOps)** construido en **Databricks** utilizando arquitectura **Medallion (Bronze, Silver, Gold)**, **Delta Lake**, **MLflow** y **Unity Catalog** sobre el dataset histórico **Online Retail II**.
 
----
 ```text
 online_retail_II.csv (Unity Catalog Managed Volume)
         │
@@ -24,7 +23,7 @@ online_retail_II.csv (Unity Catalog Managed Volume)
         ▼
   [BATCH INFERENCE] gold_predicciones_churn (Delta Lake)
            Consumo desde Registry + validación SQL de aciertos, FP y FN
----
+```
 
 ## Estructura del Proyecto
 
